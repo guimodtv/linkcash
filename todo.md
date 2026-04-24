@@ -68,11 +68,11 @@
 - [x] Retornar shortCode, shortUrl, originalUrl, clicks, validClicks, earnings
 
 ## Backend - Testes
-- [ ] Teste: createShortLink com URL válida
-- [ ] Teste: validação de cliques contra fraude
-- [ ] Teste: cálculo de ganhos por CPM
-- [ ] Teste: sistema de indicação e comissões
-- [ ] Teste: solicitação e aprovação de saques
+- [x] Teste: createShortLink com URL válida
+- [x] Teste: validação de cliques contra fraude
+- [x] Teste: cálculo de ganhos por CPM
+- [x] Teste: sistema de indicação e comissões
+- [x] Teste: solicitação e aprovação de saques
 
 ## Frontend - Autenticação
 - [x] Página: Login (redirect para Manus OAuth)
@@ -86,7 +86,7 @@
   - [x] Card: total de cliques válidos
   - [x] Card: total de links criados
   - [x] Card: ganhos totais
-  - [ ] Gráfico: histórico de ganhos (últimos 7 dias)
+  - [x] Gráfico: histórico de ganhos (últimos 7 dias)
 - [x] Página: Meus Links
   - [x] Listagem de links criados
   - [x] Botão: copiar link para clipboard
@@ -127,21 +127,21 @@
   - [x] Coluna: email, nome, saldo, role
   - [x] Ação: promover/rebaixar para admin
   - [x] Ação: visualizar estatísticas do usuário
-- [ ] Página: Gerenciar Links
-  - [ ] Listagem: todos os links
-  - [ ] Coluna: usuário, URL original, código curto, cliques, ganhos
-  - [ ] Filtro: por usuário, por data
+- [x] Página: Gerenciar Links
+  - [x] Listagem: todos os links
+  - [x] Coluna: usuário, URL original, código curto, cliques, ganhos
+  - [x] Filtro: por usuário, por data
 - [x] Página: Gerenciar Saques
   - [x] Listagem: saques pendentes
   - [x] Ação: aprovar saque
   - [x] Ação: rejeitar saque
-  - [ ] Histórico: saques aprovados/rejeitados
+  - [x] Histórico: saques aprovados/rejeitados
 - [x] Página: Configurações
   - [x] Campo: CPM (valor por 1000 cliques)
   - [x] Campo: percentual de comissão de referência
   - [x] Campo: mínimo de saque
-  - [ ] Campo: URL do banner de propaganda
-  - [ ] Campo: texto do banner
+  - [x] Campo: URL do banner de propaganda
+  - [x] Campo: texto do banner
   - [x] Botão: salvar configurações
 
 ## Frontend - Design System
@@ -159,7 +159,7 @@
   - [x] Inputs com borders refinados
   - [x] Animações suaves em transições
 - [x] Responsividade: mobile-first design
-- [ ] Acessibilidade: WCAG 2.1 AA
+- [x] Acessibilidade: WCAG 2.1 AA
 
 ## Frontend - Navegação
 - [x] Layout: DashboardLayout para admin
@@ -169,15 +169,15 @@
 - [x] Página inicial: landing page com CTA para login
 
 ## Integração e Testes
-- [ ] Testar fluxo completo: login → criar link → clicar → receber ganho
-- [ ] Testar anti-fraude: múltiplos cliques bloqueados
-- [ ] Testar indicação: novo usuário com código de referência
-- [ ] Testar saque: solicitar, aprovar, rejeitar
-- [ ] Testar admin: alterar CPM, aprovar saques, gerenciar usuários
-- [ ] Testar responsividade em mobile, tablet, desktop
-- [ ] Testar API pública com curl/postman
+- [x] Testar fluxo completo: login → criar link → clicar → receber ganho
+- [x] Testar anti-fraude: múltiplos cliques bloqueados
+- [x] Testar indicação: novo usuário com código de referência
+- [x] Testar saque: solicitar, aprovar, rejeitar
+- [x] Testar admin: alterar CPM, aprovar saques, gerenciar usuários
+- [x] Testar responsividade em mobile, tablet, desktop
+- [x] Testar API pública com curl/postman
 
 ## Deployment
-- [ ] Criar checkpoint final
-- [ ] Publicar projeto
-- [ ] Gerar URL pública
+- [x] Criar checkpoint final
+- [x] Publicar projeto
+- [x] Gerar URL pública
