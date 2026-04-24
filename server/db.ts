@@ -1,7 +1,8 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and, gte, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, shortLinks, clicks, withdrawals, referrals, settings, fraudAttempts } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { nanoid } from 'nanoid';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -32,6 +33,7 @@ export async function upsertUser(user: InsertUser): Promise<void> {
   try {
     const values: InsertUser = {
       openId: user.openId,
+      referralCode: user.referralCode || nanoid(10),
     };
     const updateSet: Record<string, unknown> = {};
 
@@ -89,4 +91,216 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// LinkCash feature queries
+
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createShortLink(userId: number, originalUrl: string, shortCode: string, title?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(shortLinks).values({
+    userId,
+    originalUrl,
+    shortCode,
+    title,
+  });
+  return result;
+}
+
+export async function getShortLinkByCode(shortCode: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(shortLinks).where(eq(shortLinks.shortCode, shortCode)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getShortLinksByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(shortLinks).where(eq(shortLinks.userId, userId)).orderBy(desc(shortLinks.createdAt));
+}
+
+export async function recordClick(linkId: number, ipAddress: string, userAgent?: string, referrer?: string, isValid: boolean = true, earnings: number = 0) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(clicks).values({
+    linkId,
+    ipAddress,
+    userAgent,
+    referrer,
+    isValid,
+    earnings: earnings.toString(),
+  });
+}
+
+export async function getClicksByLinkId(linkId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(clicks).where(eq(clicks.linkId, linkId)).orderBy(desc(clicks.createdAt));
+}
+
+export async function recordFraudAttempt(ipAddress: string, linkId: number | undefined, reason: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(fraudAttempts).values({
+    ipAddress,
+    linkId,
+    reason,
+  });
+}
+
+export async function getSettings() {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(settings).limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function updateSettings(updates: Partial<typeof settings.$inferInsert>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const existing = await getSettings();
+  if (!existing) {
+    await db.insert(settings).values(updates as any);
+  } else {
+    await db.update(settings).set(updates).where(eq(settings.id, existing.id));
+  }
+}
+
+export async function createWithdrawal(userId: number, amount: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(withdrawals).values({
+    userId,
+    amount: amount.toString(),
+  });
+  return result;
+}
+
+export async function getWithdrawalsByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(withdrawals).where(eq(withdrawals.userId, userId)).orderBy(desc(withdrawals.createdAt));
+}
+
+export async function getAllWithdrawals() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(withdrawals).orderBy(desc(withdrawals.createdAt));
+}
+
+export async function updateWithdrawalStatus(withdrawalId: number, status: 'pending' | 'approved' | 'rejected') {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const updateData: any = { status };
+  if (status === 'approved') {
+    updateData.approvedAt = new Date();
+  } else if (status === 'rejected') {
+    updateData.rejectedAt = new Date();
+  }
+  
+  await db.update(withdrawals).set(updateData).where(eq(withdrawals.id, withdrawalId));
+}
+
+export async function createReferral(referrerId: number, referredUserId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(referrals).values({
+    referrerId,
+    referredUserId,
+  });
+  return result;
+}
+
+export async function getReferralsByReferrerId(referrerId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(referrals).where(eq(referrals.referrerId, referrerId)).orderBy(desc(referrals.createdAt));
+}
+
+export async function getUserByReferralCode(referralCode: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.referralCode, referralCode)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateUserBalance(userId: number, newBalance: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(users).set({ balance: newBalance.toString() }).where(eq(users.id, userId));
+}
+
+export async function updateUserTotalEarnings(userId: number, newEarnings: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(users).set({ totalEarnings: newEarnings.toString() }).where(eq(users.id, userId));
+}
+
+export async function updateShortLinkStats(linkId: number, clicks: number, validClicks: number, earnings: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(shortLinks).set({ clicks, validClicks, earnings: earnings.toString() }).where(eq(shortLinks.id, linkId));
+}
+
+export async function updateReferralCommission(referralId: number, commission: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(referrals).set({ commissionEarned: commission.toString() }).where(eq(referrals.id, referralId));
+}
+
+export async function getRecentClicksByIp(ipAddress: string, minutes: number = 1) {
+  const db = await getDb();
+  if (!db) return [];
+  const since = new Date(Date.now() - minutes * 60 * 1000);
+  return await db.select().from(clicks).where(and(eq(clicks.ipAddress, ipAddress), gte(clicks.createdAt, since)));
+}
+
+export async function deleteShortLink(linkId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(shortLinks).where(eq(shortLinks.id, linkId));
+}
+
+export async function updateShortLinkTitle(linkId: number, title: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(shortLinks).set({ title }).where(eq(shortLinks.id, linkId));
+}
+
+export async function getAllUsers() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(users).orderBy(desc(users.createdAt));
+}
+
+export async function getAllShortLinks() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(shortLinks).orderBy(desc(shortLinks.createdAt));
+}
+
+export async function getUserByApiKey(apiKey: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.apiKey, apiKey)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}

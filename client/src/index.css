@@ -43,15 +43,15 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
+  --primary: oklch(0.4 0.2 249);/* Azul profundo */
   --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
+  --sidebar-primary: oklch(0.5 0.2 249);/* Azul profundo mais claro */
   --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
+  --chart-1: oklch(0.6 0.15 262);/* Roxo */
+  --chart-2: oklch(0.5 0.2 249);/* Azul */
+  --chart-3: oklch(0.6 0.18 25);/* Laranja */
+  --chart-4: oklch(0.55 0.2 249);/* Azul mais escuro */
+  --chart-5: oklch(0.45 0.2 249);/* Azul muito escuro */
   --radius: 0.65rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.235 0.015 65);
@@ -174,4 +174,78 @@
       max-width: 1280px; /* Standard content width */
     }
   }
+
+  /* LinkCash Elegant Components */
+  .btn-primary {
+    @apply rounded-lg bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply rounded-lg bg-purple-600 px-6 py-3 font-semibold text-white shadow-md transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95;
+  }
+
+  .btn-accent {
+    @apply rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white shadow-md transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95;
+  }
+
+  .card-elegant {
+    @apply rounded-2xl bg-card p-6 shadow-sm border border-border transition-all duration-300 hover:shadow-md;
+  }
+
+  .input-elegant {
+    @apply rounded-lg border border-border bg-input px-4 py-3 text-foreground placeholder-muted-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-700 via-purple-600 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  .divider-elegant {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
