@@ -164,7 +164,7 @@ export default function Links() {
                           <div>
                             <p className="text-xs text-slate-600">Ganhos</p>
                             <p className="text-xl font-bold text-green-600">
-                              R$ {(link.earnings as any).toFixed(2)}
+                              R$ {Number(link.earnings).toFixed(2)}
                             </p>
                           </div>
                           <div className="pt-2 space-y-2">

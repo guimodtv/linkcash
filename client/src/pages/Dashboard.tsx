@@ -53,7 +53,7 @@ export default function Dashboard() {
               <DollarSign className="w-5 h-5 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">R$ {stats?.balance ? (stats.balance as any).toFixed(2) : "0.00"}</div>
+              <div className="text-3xl font-bold">R$ {stats?.balance ? Number(stats.balance).toFixed(2) : "0.00"}</div>
               <p className="text-xs text-slate-600 mt-1">Disponível para saque</p>
             </CardContent>
           </Card>
@@ -86,7 +86,7 @@ export default function Dashboard() {
               <BarChart3 className="w-5 h-5 text-purple-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">R$ {stats?.totalEarnings ? (stats.totalEarnings as any).toFixed(2) : "0.00"}</div>
+              <div className="text-3xl font-bold">R$ {stats?.totalEarnings ? Number(stats.totalEarnings).toFixed(2) : "0.00"}</div>
               <p className="text-xs text-slate-600 mt-1">Desde o início</p>
             </CardContent>
           </Card>
@@ -161,7 +161,7 @@ export default function Dashboard() {
               <CardTitle className="text-purple-700">🎯 Meta</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm">Você está a apenas R$ {stats?.balance ? (100 - (stats.balance as any)).toFixed(2) : "100.00"} de atingir R$ 100 em ganhos!</p>
+              <p className="text-sm">Você está a apenas R$ {stats?.balance ? (100 - Number(stats.balance)).toFixed(2) : "100.00"} de atingir R$ 100 em ganhos!</p>
             </CardContent>
           </Card>
         </div>

@@ -56,8 +56,8 @@ export default function Referrals() {
               <TrendingUp className="w-5 h-5 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">
-                R$ {referralData?.totalCommission ? (referralData.totalCommission as any).toFixed(2) : "0.00"}
+              <div className="text-2xl font-bold text-green-600">
+                R$ {referralData?.totalCommission ? Number(referralData.totalCommission).toFixed(2) : "0.00"}
               </div>
               <p className="text-xs text-slate-600 mt-1">Ganhos com indicações</p>
             </CardContent>
@@ -72,7 +72,7 @@ export default function Referrals() {
               <div className="text-3xl font-bold">
                 R${" "}
                 {referralData && referralData.totalReferrals > 0
-                  ? ((referralData.totalCommission as any) / referralData.totalReferrals).toFixed(2)
+                  ? (Number(referralData.totalCommission) / referralData.totalReferrals).toFixed(2)
                   : "0.00"}
               </div>
               <p className="text-xs text-slate-600 mt-1">Por indicação</p>
@@ -178,7 +178,7 @@ export default function Referrals() {
                       </div>
                       <div className="text-right">
                         <p className="text-2xl font-bold text-green-600">
-                          R$ {(referral.commissionEarned as any).toFixed(2)}
+                          R$ {Number(referral.commissionEarned).toFixed(2)}
                         </p>
                         <p className="text-xs text-slate-600">Comissão ganha</p>
                       </div>

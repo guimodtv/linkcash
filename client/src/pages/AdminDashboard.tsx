@@ -118,7 +118,7 @@ export default function AdminDashboard() {
               <DollarSign className="w-5 h-5 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">R$ {(totalEarnings as any).toFixed(2)}</div>
+              <div className="text-3xl font-bold">R$ {Number(totalEarnings).toFixed(2)}</div>
             </CardContent>
           </Card>
         </div>
@@ -248,7 +248,7 @@ export default function AdminDashboard() {
                   <tr key={u.id} className="border-b border-border hover:bg-slate-50">
                     <td className="py-3 px-4">{u.name}</td>
                     <td className="py-3 px-4">{u.email}</td>
-                    <td className="py-3 px-4">R$ {(u.balance as any).toFixed(2)}</td>
+                    <td className="py-3 px-4">R$ {Number(u.balance).toFixed(2)}</td>
                     <td className="py-3 px-4">
                       <span
                         className={`inline-block px-2 py-1 rounded text-xs font-medium ${

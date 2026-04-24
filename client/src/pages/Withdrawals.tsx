@@ -74,7 +74,7 @@ export default function Withdrawals() {
               <div>
                 <p className="text-green-100 mb-2">Saldo Disponível</p>
                 <p className="text-4xl font-bold">
-                  R$ {typeof balance === 'number' ? balance.toFixed(2) : "0.00"}
+                  R$ {Number(balance).toFixed(2)}
                 </p>
               </div>
               <DollarSign className="w-16 h-16 opacity-20" />
@@ -106,8 +106,8 @@ export default function Withdrawals() {
               </div>
               <div className="bg-slate-50 p-4 rounded-lg text-sm text-slate-600">
                 <p>
-                  {typeof balance === 'number' && balance >= minimumWithdrawal
-                    ? `✓ Você pode sacar até R$ ${balance.toFixed(2)}`
+                  {Number(balance) >= minimumWithdrawal
+                    ? `✓ Você pode sacar até R$ ${Number(balance).toFixed(2)}`
                     : `✗ Saldo insuficiente. Mínimo: R$ ${minimumWithdrawal.toFixed(2)}`}
                 </p>
               </div>
@@ -116,7 +116,7 @@ export default function Withdrawals() {
                 disabled={
                   isRequesting ||
                   requestWithdrawalMutation.isPending ||
-                  (typeof balance === 'number' && balance < minimumWithdrawal)
+                  (Number(balance) < minimumWithdrawal)
                 }
                 className="w-full btn-primary"
               >
@@ -154,7 +154,7 @@ export default function Withdrawals() {
 
                         <div>
                           <p className="font-semibold">
-                            R$ {(withdrawal.amount as any).toFixed(2)}
+                            R$ {Number(withdrawal.amount).toFixed(2)}
                           </p>
                           <p className="text-sm text-slate-600">
                             {new Date(withdrawal.requestedAt).toLocaleDateString("pt-BR")}
